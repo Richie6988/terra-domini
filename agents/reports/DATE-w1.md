@@ -32,3 +32,20 @@ cand-5d3be6b803 · approved · Beale Street · uncommon · yes
 
 cand-8a40cbf549 · corrected · Graceland · rare · yes
 cand-cbf253d914 · validated · Broadway, Nashville, Tennessee · uncommon · yes
+cand-277fb47585 · corrected · Great Smoky Mountains National Park · rare · yes
+cand-277fb47585 · corrected · Great Smoky Mountains National Park · rare · yes
+cand-e787368769 · corrected · Biltmore Estate · epic · yes
+cand-561a913a2c · validated · Epcot · rare · yes
+cand-e64f2a4f89 · validated · Universal Orlando · rare · yes
+cand-b49ef0b62d · validated · SeaWorld Orlando · rare · yes
+
+cand-78266fd6d9 · validated · Savannah Historic District · uncommon · yes
+cand-b49ef0b62d · validated · SeaWorld Orlando · epic · yes
+cand-f5453a4f99 · validated · South Beach · rare · yes
+cand-45c6efa191 · validated · Ocean Drive, South Beach · uncommon · yes
+cand-45c6efa191 · validated · Art Deco, Miami Beach · uncommon · yes
+cand-b900bc268b · validated · Art Deco Historic District, Miami Beach · uncommon · yes
+
+cand-78266fd6d9 · validated · Savannah Historic District · uncommon · yes
+cand-e59ff7fcb9 · validated · Little Havana · rare · yes
+cand-277fb47585 · corrected · Universal Orlando Resort · rare · yes
