@@ -49,3 +49,19 @@ cand-b900bc268b · validated · Art Deco Historic District, Miami Beach · uncom
 cand-78266fd6d9 · validated · Savannah Historic District · uncommon · yes
 cand-e59ff7fcb9 · validated · Little Havana · rare · yes
 cand-277fb47585 · corrected · Universal Orlando Resort · rare · yes
+cand-ba23107493 · validated · Cape Cod · uncommon · yes
+  File "<stdin>", line 1
+    print('cand-f4bc73bd12 · validated · Martha'", "uncommon · yes")
+                                                             ^
+SyntaxError: invalid character '·' (U+00B7)
+cand-f4bc73bd12 · validated · Martha'", "uncommon · yes
+cand-f4bc73bd12 · validated · Martha'", "uncommon · yes
+cand-f4bc773bd12 · validated · Martha's Vineyard · uncommon · yes
+cand-9e97402ec8 · validated · Nantucket · rare · yes
+cand-9e97402ec8 · validated · Nantucket · rare · yes
+cand-2fd2740637 · validated · Acadia National Park · rare · yes
+cand-99bb4386a0 · validated · Independence Hall · rare · yes
+cand-33d625160c · validated · Rocky Steps · uncommon · yes
+cand-46affb5c33 · validated · Reading Terminal Market · common · yes
+cand-81283eb089 · validated · National Mall · rare · yes
+cand-93112a0545 · validated · Lincoln Memorial · epic · yes
