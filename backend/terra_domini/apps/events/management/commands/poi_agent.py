@@ -9,8 +9,10 @@ row (ledger + game DB) and moves to the next one. Run it where Wikipedia is reac
   python manage.py poi_agent --kinds landmark,city  # only some kinds (default: landmark, history, city, country)
 CLI mode, no API key — the same tools driven by a Claude Code subagent (.claude/agents/poi-validator.md):
   --next 3 · --row UID --lookup "Title" · --row UID --view URL · --row UID --submit result.json
+  --count w1   prints ONE integer: unchecked rows left that worker w1 may take (claims nothing). 0 = finished.
 
-Needs ANTHROPIC_API_KEY (.env.prod). Model: POI_AGENT_MODEL (default claude-haiku-5-5).
+Only the automated mode (no CLI flag: --limit / --uid) needs ANTHROPIC_API_KEY (.env.prod). Model: POI_AGENT_MODEL
+(default claude-haiku-5-5). The CLI flags never use a key: an agent driving them must never set one.
 
 The agent's tools:
   web_search, web_fetch     Anthropic server tools: cross-check facts on the web
@@ -264,9 +266,20 @@ class Agent:
     def restore(cls, row):
         a = cls(row)
         f = cls.state_dir() / f"{row['uid']}.json"
-        if f.exists():
-            s = json.loads(f.read_text())
-            a.pictures, a.seen, a.wiki = s['pictures'], set(s['seen']), s['wiki']
+        try:
+            s = json.loads(f.read_text()) if f.exists() else {}
+        except ValueError:
+            s = {}
+        if not isinstance(s, dict):
+            s = {}
+        # A state file in another shape (pictures as a list, written by hand or by another tool) made every
+        # --lookup of the row die on `self.pictures[url] = …` with "list indices must be integers".
+        pics = s.get('pictures')
+        if isinstance(pics, list):
+            pics = {p['url']: p for p in pics if isinstance(p, dict) and p.get('url')}
+        a.pictures = pics if isinstance(pics, dict) else {}
+        a.seen = set(x for x in (s.get('seen') or []) if isinstance(x, str))
+        a.wiki = s.get('wiki') if isinstance(s.get('wiki'), dict) else {}
         return a
 
     def persist(self):
@@ -277,6 +290,10 @@ class Agent:
     def wiki_lookup(self, title):
         t = W.title_of(title) or title.strip()
         page = W.fetch_pages([t]).get(t) or {}
+        if not isinstance(self.pictures, dict):
+            self.pictures = {}
+        if not isinstance(self.wiki, dict):
+            self.wiki = {}
         if not page.get('exists'):
             return {'found': False, 'title': t, 'hint': 'Not on English Wikipedia under this title: try another title or web_search.'}
         qid = page.get('wikidata', '')
@@ -292,10 +309,12 @@ class Agent:
                 d = W.api({'action': 'wbgetentities', 'ids': qid, 'props': 'claims'}, tries=1, host=W.WD_API)
             except Exception:      # Wikidata throttled: no P18 / heritage, the article's pictures still come
                 d = {}
-            e = (d.get('entities') or {}).get(qid, {})
+            ents = d.get('entities') if isinstance(d, dict) else None
+            e = ents.get(qid, {}) if isinstance(ents, dict) else {}
+            e = e if isinstance(e, dict) else {}
             wd_ok = bool(e)
             if e:
-                cl = e.get('claims') or {}
+                cl = e.get('claims') if isinstance(e.get('claims'), dict) else {}   # an entity with no claims sends []
                 heritage = [((c.get('mainsnak') or {}).get('datavalue') or {}).get('value', {}).get('id') for c in cl.get('P1435', [])]
                 v = ((((cl.get('P18') or [{}])[0]).get('mainsnak') or {}).get('datavalue') or {}).get('value')
                 p18 = (v or '').replace('_', ' ')
@@ -500,6 +519,8 @@ class Command(BaseCommand):
         parser.add_argument('--kinds', default=','.join(DEFAULT_KINDS))
         # CLI mode — the same tools for a Claude Code subagent (.claude/agents/poi-validator.md), no API key:
         parser.add_argument('--next', type=int, help='print the next N unchecked rows (JSON)')
+        parser.add_argument('--count', nargs='?', const='', metavar='WORKER',
+                            help='print ONE integer: unchecked rows left (of --kinds), not claimed by another worker than WORKER; claims nothing')
         parser.add_argument('--claim', help='worker name: --next reserves its rows for 3 h so parallel agents never share one')
         parser.add_argument('--row', help='uid of the row the tool call is about')
         parser.add_argument('--lookup', help='wiki_lookup(title) for --row (JSON)')
@@ -570,6 +591,18 @@ class Command(BaseCommand):
             UnifiedPOI.objects.filter(db_uid=o['row']).update(category=o['set_category'][:30])
             self.stdout.write(f"CATEGORY {o['row']}: {old} -> {o['set_category']}")
             return
+        if o['count'] is not None:
+            kinds = set(o['kinds'].split(','))
+            cf = Agent.state_dir() / 'claims.json'
+            try:
+                claims = json.loads(cf.read_text()) if cf.exists() else {}
+            except ValueError:
+                claims = {}
+            now = time.time()
+            taken = {u for u, c in claims.items() if isinstance(c, dict) and now - c.get('at', 0) < 3 * 3600
+                     and u not in done and c.get('by') != o['count']}
+            self.stdout.write(str(sum(1 for p in db['pois'] if p['kind'] in kinds and p['uid'] not in done and p['uid'] not in taken)))
+            return
         if o['next']:
             kinds = set(o['kinds'].split(','))
             rows = sorted((p for p in db['pois'] if p['kind'] in kinds and p['uid'] not in done), key=lambda p: not p.get('on_map'))
@@ -599,7 +632,12 @@ class Command(BaseCommand):
         except CommandError:
             raise
         except Exception as e:   # network: a clean message the agent can act on (retry later / another tool)
-            raise CommandError(f'{type(e).__name__}: {e} — retry in a minute or use web search')
+            import traceback
+            where = traceback.extract_tb(e.__traceback__)[-1]
+            net = isinstance(e, (OSError, TimeoutError)) or 'HTTP' in type(e).__name__
+            raise CommandError(f'{type(e).__name__}: {e} (at {os.path.basename(where.filename)}:{where.lineno}) — '
+                               + ('network: retry in a minute or use web search' if net else
+                                  'a bug of this tool, not the network: do not retry, skip this row and report this line'))
         finally:
             agent.persist()
 
@@ -625,13 +663,15 @@ class Command(BaseCommand):
                                                  f"{e.get('rarity', '-')} → {e.get('hex_per_day', 0)} HEX/day"))
 
     def handle(self, *args, **o):
-        if o['next'] or o['row'] or o['categories'] or o['stamped'] or o['dedupe'] or o['flags']:
+        if o['next'] or o['row'] or o['categories'] or o['stamped'] or o['dedupe'] or o['flags'] or o['count'] is not None:
             db = hexod_db.load()
             if not db:
                 raise CommandError(f'{hexod_db.DB_PATH} not found')
             return self.cli(db, o)
         if not os.environ.get('ANTHROPIC_API_KEY'):
-            raise CommandError('ANTHROPIC_API_KEY missing: add it to /home/hexod/terra-domini/.env.prod')
+            raise CommandError('ANTHROPIC_API_KEY missing. It is needed ONLY by the automated mode (--limit / --uid). '
+                               'An agent uses the CLI flags instead, which need no key: --count w1, --next 1 --claim w1, '
+                               '--row UID --lookup/--view/--submit. Never write or invent a key.')
         db = hexod_db.load()
         if not db:
             raise CommandError(f'{hexod_db.DB_PATH} not found')
