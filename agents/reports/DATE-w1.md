@@ -31,3 +31,4 @@ cand-5d3be6b803 · approved · Beale Street · uncommon · yes
 cand-5d3be6b803 · approved · Beale Street · uncommon · yes
 
 cand-8a40cbf549 · corrected · Graceland · rare · yes
+cand-cbf253d914 · validated · Broadway, Nashville, Tennessee · uncommon · yes
