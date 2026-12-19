@@ -41,7 +41,9 @@ def fold(data: dict, db_dir: Path = DB_DIR) -> dict:
 def save(data: dict, path: Path):
     data.pop('pois', None)
     data.pop('creatures', None)
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
+    tmp = path.with_suffix('.json.tmp')   # atomic: agents reading the base never see a half-written file
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
+    tmp.replace(path)
 
 
 if __name__ == '__main__':
