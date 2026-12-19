@@ -41,6 +41,7 @@ For each row:
    - uncommon (Gold): well known in the country and to travellers, top resource site of a country (langs 15-39).
    - common (Silver): regional / local (langs < 15).
    Owner rule (agents/run_poi.md): the language band is the floor and a filed rarity is never lowered.
+   Owner rule (2026-12-19): a place with no Wikipedia article of its own (its link redirects to a company, a city or another subject) is rejected.
    Resource / strategic sites (mine, oil / gas field, port, canal, dam, airport...) rank by world rank, not languages.
    Fame is measured on the article players know the place by: for the headquarters / site of a famous organisation
    (CIA, NASA...), the organisation's article. A control tower token is its airport. Small national capitals (Bissau, Dili, Honiara...) have langs inflated by bot articles: rank cities by real fame and size, a small capital is uncommon at most. A UNESCO World Heritage site is at least rare. When in doubt, the lower tier.
