@@ -53,3 +53,12 @@ data/hexod_db/HEXOD_MASTER_DB.xlsx
 # local agent runs (agents/README.md): claims and result files stay local, reports are committed
 agents/state/
 agents/results/
+
+# never commit env files or agent scratch (2026-12-19)
+.env*
+!.env.example
+**/.env*
+workspace/
+/terra-domini/
+data/hexod_db/poi_validation_results/
+data/hexod_db/*.sqlite
