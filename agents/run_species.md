@@ -7,7 +7,7 @@ OWNER RULES:
 - On a FIRST stamp the rarity floor is the language band of the article you looked up (the generator rarity is filler).
   A re-stamped species is never lowered (only a plant that exists only in cultivation, with "cultivated": true).
   World icon species one tier up (only truly world-famous ones).
-- Reject only dangerous pathogens, pure disambiguation pages, things that are not living organisms, kingdoms, phyla and
+- Reject only pure disambiguation pages, things that are not living organisms, kingdoms, phyla and
   classes, and duplicates of an already stamped species (cite its uid). A well-known group with its own article is kept.
 - Places: native range only (never a region where the intro says it was introduced, never GBIF points of another
   species); cover every native region the intro or the article names; a representative point only for a region the
