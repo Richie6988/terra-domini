@@ -299358,7 +299358,7 @@
    "kind": "landmark",
    "quality": "candidate",
    "name": "Ras Lanuf",
-   "game_category": "oil_field",
+   "game_category": "city",
    "codex_category": "mine",
    "lat": 30.586667,
    "lon": 18.411944,
@@ -299389,7 +299389,7 @@
    "score": null,
    "on_map": true,
    "verdict": "corrected",
-   "validated_at": "2026-12-27T04:16:40.521809+00:00"
+   "validated_at": "2026-12-27T04:17:04.444444+00:00"
   },
   {
    "uid": "cand-9fc9105e30",
