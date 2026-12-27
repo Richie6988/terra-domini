@@ -299389,7 +299389,7 @@
    "score": null,
    "on_map": true,
    "verdict": "corrected",
-   "validated_at": "2026-12-27T04:04:13.216420+00:00"
+   "validated_at": "2026-12-27T04:16:40.521809+00:00"
   },
   {
    "uid": "cand-9fc9105e30",
@@ -299399,12 +299399,12 @@
    "name": "Leviathan gas field",
    "game_category": "gas_reserve",
    "codex_category": "mine",
-   "lat": 33.0,
-   "lon": 33.0,
-   "h3_r8": "883f496865fffff",
+   "lat": 33.167778,
+   "lon": 33.617222,
+   "h3_r8": "883f492d3bfffff",
    "country_code": "IL",
    "title": "Israel's giant offshore gas",
-   "description": "",
+   "description": "The Leviathan gas field is a large natural gas field in the Mediterranean Sea off Israel, about 130 km west of Haifa in waters 1,500 m deep in the Levantine basin. It lies 47 km south west of the Tamar gas field.",
    "fun_fact_1": "",
    "fun_fact_2": "",
    "fun_fact_3": "",
@@ -299426,7 +299426,9 @@
    },
    "aliases": "",
    "score": null,
-   "on_map": false
+   "on_map": true,
+   "verdict": "corrected",
+   "validated_at": "2026-12-27T04:16:11.986616+00:00"
   },
   {
    "uid": "cand-0c5c4e34a0",
@@ -300105,12 +300107,12 @@
    "name": "Druzhba pipeline",
    "game_category": "infrastructure",
    "codex_category": "mystery",
-   "lat": 52.0,
-   "lon": 35.0,
-   "h3_r8": "8811b340c3fffff",
+   "lat": 52.766,
+   "lon": 32.935,
+   "h3_r8": "8811b0848bfffff",
    "country_code": "RU",
    "title": "World's longest oil pipeline",
-   "description": "",
+   "description": "The Druzhba pipeline, also called the Friendship Pipeline, is one of the world's longest oil pipelines and largest oil pipeline networks, in operation since 1964. It carries oil over 4,000 kilometres from European Russia to Ukraine, Belarus, Poland, Hungary, Slovakia, Czechia and Germany.",
    "fun_fact_1": "",
    "fun_fact_2": "",
    "fun_fact_3": "",
@@ -300132,7 +300134,11 @@
    },
    "aliases": "",
    "score": null,
-   "on_map": false
+   "on_map": true,
+   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Wp_nefteprovod_druzhba.jpg/1280px-Wp_nefteprovod_druzhba.jpg",
+   "image_credit": "Водник · CC BY-SA 3.0 · Wikimedia Commons",
+   "verdict": "corrected",
+   "validated_at": "2026-12-27T04:15:14.277845+00:00"
   },
   {
    "uid": "cand-317147e6a1",
@@ -300179,12 +300185,12 @@
    "name": "TurkStream",
    "game_category": "infrastructure",
    "codex_category": "mystery",
-   "lat": 44.82,
-   "lon": 37.39,
-   "h3_r8": "882d72910bfffff",
+   "lat": 44.8282,
+   "lon": 37.4277,
+   "h3_r8": "882d7291e9fffff",
    "country_code": "RU",
    "title": "Black Sea gas pipeline",
-   "description": "",
+   "description": "TurkStream is a natural gas pipeline running from Russia to Turkey across the Black Sea. It starts at the Russkaya compressor station near Anapa and reaches the receiving terminal at Kıyıköy, with most gas flowing on to the European Union.",
    "fun_fact_1": "",
    "fun_fact_2": "",
    "fun_fact_3": "",
@@ -300206,7 +300212,9 @@
    },
    "aliases": "",
    "score": null,
-   "on_map": false
+   "on_map": true,
+   "verdict": "corrected",
+   "validated_at": "2026-12-27T04:15:08.104572+00:00"
   },
   {
    "uid": "cand-ecd711a1f6",
