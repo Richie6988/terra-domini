@@ -300058,7 +300058,7 @@
    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/LUN-A.jpg/1280px-LUN-A.jpg",
    "image_credit": "Russian.dissident · CC0 · Wikimedia Commons",
    "verdict": "corrected",
-   "validated_at": "2026-12-27T04:12:33.684225+00:00"
+   "validated_at": "2026-12-27T04:19:19.605974+00:00"
   },
   {
    "uid": "cand-06d4bac849",
@@ -300148,12 +300148,12 @@
    "name": "Nord Stream",
    "game_category": "infrastructure",
    "codex_category": "mystery",
-   "lat": 54.1,
-   "lon": 13.7,
-   "h3_r8": "881f016949fffff",
+   "lat": 54.1331,
+   "lon": 13.6142,
+   "h3_r8": "881f03b687fffff",
    "country_code": "DE",
    "title": "Baltic gas pipelines",
-   "description": "",
+   "description": "Nord Stream is a set of offshore natural gas pipelines running under the Baltic Sea from Russia to Germany to supply Western Europe. It comprises two projects, Nord Stream 1 and Nord Stream 2, each made of two pipes, four physical pipes in total.",
    "fun_fact_1": "",
    "fun_fact_2": "",
    "fun_fact_3": "",
@@ -300175,7 +300175,11 @@
    },
    "aliases": "Nord Stream 2",
    "score": null,
-   "on_map": false
+   "on_map": true,
+   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Nord_Stream_pipe_in_Kotka.jpg/1280px-Nord_Stream_pipe_in_Kotka.jpg",
+   "image_credit": "Vuo · CC BY-SA 4.0 · Wikimedia Commons",
+   "verdict": "corrected",
+   "validated_at": "2026-12-27T04:18:46.005640+00:00"
   },
   {
    "uid": "cand-ec6cf08770",
@@ -300224,12 +300228,12 @@
    "name": "Power of Siberia",
    "game_category": "infrastructure",
    "codex_category": "mystery",
-   "lat": 62.0,
-   "lon": 130.0,
-   "h3_r8": "88155d330bfffff",
+   "lat": 50.3115,
+   "lon": 127.3923,
+   "h3_r8": "8814aed713fffff",
    "country_code": "RU",
    "title": "Russia-China gas pipeline",
-   "description": "",
+   "description": "Power of Siberia is a Gazprom-operated pipeline in Eastern Siberia that carries natural gas from Yakutia to Primorsky Krai and China. It forms part of the eastern gas route from Siberia to China.",
    "fun_fact_1": "",
    "fun_fact_2": "",
    "fun_fact_3": "",
@@ -300251,7 +300255,9 @@
    },
    "aliases": "",
    "score": null,
-   "on_map": false
+   "on_map": true,
+   "verdict": "corrected",
+   "validated_at": "2026-12-27T04:17:27.413551+00:00"
   },
   {
    "uid": "cand-7b5ed901f6",
